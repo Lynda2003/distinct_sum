@@ -1,0 +1,50 @@
+ALGORITHM  SumDistinctElements
+
+VAR
+    set1    : ARRAY [0..3]  OF INTEGER
+    set2    : ARRAY [0..4]  OF INTEGER
+    n1      : INTEGER
+    n2      : INTEGER
+    sum     : INTEGER
+    found   : BOOLEAN
+    i, j    : INTEGER
+
+BEGIN
+
+    // --- Initialise the two arrays ---
+    set1[0] := 3  ;  set1[1] := 1  ;  set1[2] := 7  ;  set1[3] := 9
+    set2[0] := 2  ;  set2[1] := 4  ;  set2[2] := 1  ;  set2[3] := 9  ;  set2[4] := 3
+    n1  :=  4
+    n2  :=  5
+    sum :=  0          // initialise sum to 0
+
+    // --- Step 1 : elements of set1 NOT present in set2 ---
+    FOR  i := 0  TO  n1 - 1  DO
+        found := FALSE
+        FOR  j := 0  TO  n2 - 1  DO
+            IF  set1[i]  =  set2[j]  THEN
+                found := TRUE
+            END IF
+        END FOR
+        IF  found  =  FALSE  THEN
+            sum := sum  +  set1[i]   
+        END IF
+    END FOR
+
+    // --- Step 2 : elements of set2 NOT present in set1 ---
+    FOR  i := 0  TO  n2 - 1  DO
+        found := FALSE
+        FOR  j := 0  TO  n1 - 1  DO
+            IF  set2[i]  =  set1[j]  THEN
+                found := TRUE
+            END IF
+        END FOR
+        IF  found  =  FALSE  THEN
+            sum := sum  +  set2[i]   
+        END IF
+    END FOR
+
+    // --- Display result ---
+    DISPLAY  "Sum of distinct elements = " , sum
+
+END
